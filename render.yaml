@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: hermes-gateway
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: hermes gateway run --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: RENDER_EXTERNAL_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_URL
+        value: https://hermes-gateway.onrender.com/telegram
+      - key: TELEGRAM_HOME_CHANNEL
+        value: "1859839476"
+      - key: TELEGRAM_ALLOW_ALL_USERS
+        value: "true"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.15"
